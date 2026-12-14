@@ -2,7 +2,9 @@
 
 Client-side React and Vite web application for browsing rental two-wheelers (scooters, motorcycles, and electric vehicles), filtering by category, viewing vehicle specifications, and managing active rentals.
 
-**Live Demo:** https://bike-rental-sigma.vercel.app/
+**Live Demo:** https://rishav-raj-genx.github.io/Rishav-Raj-midsem-phase-2/ (GitHub Pages CI/CD)
+
+*Note: An earlier Vercel deployment exists at https://bike-rental-sigma.vercel.app/, though it is not linked to repository auto-deploy; the GitHub Pages link reflects the latest fixes and SPA routing.*
 
 ## Implemented Features
 
