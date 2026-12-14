@@ -8,16 +8,27 @@ function Cards(props) {
     engineText = 'Electric'
   }
 
+  const statusClass = !bike.isAvailable
+    ? 'status maintenance'
+    : bike.isRented
+      ? 'status rented'
+      : 'status available'
+  const statusLabel = !bike.isAvailable
+    ? 'Under Maintenance'
+    : bike.isRented
+      ? 'Rented'
+      : 'Available'
+
   return (
     <div className="bike-card">
-      <h3>{bike.name}</h3>
+      <h2>{bike.name}</h2>
       <p>Brand: {bike.brand}</p>
       <p>Type: {bike.type}</p>
       <p>Price: ₹{bike.pricePerHour}/hr</p>
       <p>Location: {bike.location}</p>
       <p>Engine: {engineText}</p>
-      <span className={bike.isAvailable ? 'status available' : 'status maintenance'}>
-        {bike.isAvailable ? 'Available' : 'Under Maintenance'}
+      <span className={statusClass}>
+        {statusLabel}
       </span>
       <div className="card-actions">
         <Link to={`/bikes/${bike.id}`} className="details-link">View Details</Link>

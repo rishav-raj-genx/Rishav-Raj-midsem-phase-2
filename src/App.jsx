@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Routes, Route } from 'react-router'
+import { Routes, Route, Link } from 'react-router'
 import Navbar from './components/Navbar.jsx'
 import Home from './pages/Home.jsx'
 import Bikes from './pages/Bikes.jsx'
@@ -47,6 +47,16 @@ function App() {
           <Route path="/bikes" element={<Bikes bikeList={bikes} changeRentStatus={changeRentStatus} />} />
           <Route path="/bikes/:id" element={<Details bikeList={bikes} changeRentStatus={changeRentStatus} />} />
           <Route path="/rented" element={<Rented bikeList={bikes} changeRentStatus={changeRentStatus} />} />
+          <Route
+            path="*"
+            element={
+              <div className="page">
+                <h1>Page Not Found</h1>
+                <p>The requested page does not exist.</p>
+                <Link to="/bikes" className="details-link">Browse available bikes →</Link>
+              </div>
+            }
+          />
         </Routes>
       </main>
     </div>

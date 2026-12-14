@@ -18,17 +18,19 @@ function Rented(props) {
         <p>No bikes rented</p>
       ) : (
         <>
-          <h3>Total Price Per Hour: ₹{totalPrice}</h3>
+          <p className="rented-total"><strong>Total Price Per Hour: ₹{totalPrice}</strong></p>
           <div className="bike-list">
             {rentedBikes.map((bike) => (
               <div className="bike-card" key={bike.id}>
-                <h3>{bike.name}</h3>
+                <h2>{bike.name}</h2>
                 <p>Brand: {bike.brand}</p>
                 <p>Type: {bike.type}</p>
                 <p>Price: ₹{bike.pricePerHour}/hr</p>
                 <p>Location: {bike.location}</p>
-                <Link to={`/bikes/${bike.id}`} className="details-link">View Details</Link>
-                <button onClick={() => props.changeRentStatus(bike.id)}>Return</button>
+                <div className="card-actions">
+                  <Link to={`/bikes/${bike.id}`} className="details-link">View Details</Link>
+                  <button onClick={() => props.changeRentStatus(bike.id)}>Return</button>
+                </div>
               </div>
             ))}
           </div>

@@ -3,7 +3,7 @@ function Home(props) {
   let rentedCount = 0
 
   for (let i = 0; i < props.bikeList.length; i++) {
-    if (props.bikeList[i].isAvailable === true) {
+    if (props.bikeList[i].isAvailable && !props.bikeList[i].isRented) {
       availableCount = availableCount + 1
     }
     if (props.bikeList[i].isRented === true) {
@@ -18,15 +18,15 @@ function Home(props) {
       <p>Check the available bikes and manage your rentals easily.</p>
       <div className="summary-cards">
         <div className="summary-card">
-          <h3>Total Bikes</h3>
+          <h2>Total Bikes</h2>
           <p>{props.bikeList.length}</p>
         </div>
         <div className="summary-card">
-          <h3>Available Bikes</h3>
+          <h2>Available Bikes</h2>
           <p>{availableCount}</p>
         </div>
         <div className="summary-card">
-          <h3>Rented Bikes</h3>
+          <h2>Rented Bikes</h2>
           <p>{rentedCount}</p>
         </div>
       </div>

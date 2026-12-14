@@ -19,9 +19,14 @@ function Bikes(props) {
   return (
     <div className="page">
       <h1>Bikes</h1>
-      <label>
+      <label htmlFor="bike-type-filter">
         Filter by type:
-        <select value={selectedType} onChange={(event) => setSelectedType(event.target.value)}>
+        <select
+          id="bike-type-filter"
+          name="bikeType"
+          value={selectedType}
+          onChange={(event) => setSelectedType(event.target.value)}
+        >
           <option value="All">All</option>
           <option value="Scooter">Scooter</option>
           <option value="Bike">Bike</option>

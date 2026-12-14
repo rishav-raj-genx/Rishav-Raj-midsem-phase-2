@@ -1,4 +1,4 @@
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 
 function Details(props) {
   const { id } = useParams()
@@ -20,14 +20,21 @@ function Details(props) {
 
   const engineText = bike.engineCC === 0 ? 'Electric' : `${bike.engineCC} cc`
 
+  const availabilityLabel = !bike.isAvailable
+    ? 'Under Maintenance'
+    : bike.isRented
+      ? 'Currently Rented'
+      : 'Available'
+
   return (
     <div className="page details-page">
+      <p><Link to="/bikes" className="details-link">← Back to Bikes</Link></p>
       <h1>{bike.name}</h1>
       <p><strong>Brand:</strong> {bike.brand}</p>
       <p><strong>Type:</strong> {bike.type}</p>
       <p><strong>Location:</strong> {bike.location}</p>
       <p><strong>Price Per Hour:</strong> ₹{bike.pricePerHour}</p>
-      <p><strong>Availability:</strong> {bike.isAvailable ? 'Available' : 'Under Maintenance'}</p>
+      <p><strong>Availability:</strong> {availabilityLabel}</p>
       <p><strong>Engine:</strong> {engineText}</p>
       {bike.isAvailable === false ? (
         <p className="maintenance-text">Under Maintenance</p>
